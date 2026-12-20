@@ -1,0 +1,53 @@
+Cloud Glass 3.1 cho SkyBard Desktop 1.6.0 trên Windows x64
+
+Bản phát hành SkyBard chứa mã đã biên dịch trong resources/app.asar.
+Thư mục này chứa mã nguồn phần giao diện bổ sung. Không cần dựng lại
+nếu bạn chỉ muốn sử dụng ứng dụng. Xem DOC-TRUOC.txt để mở bản có sẵn.
+
+DỰNG LẠI
+Dùng Node 24, npm và 7-Zip. Đã kiểm tra quy trình trên Linux.
+Chọn thư mục làm việc mới, không dùng chung với bản cũ.
+
+1. Đặt thư mục Cloud Glass tại đây và đổi tên thành mod. Nếu dùng gói
+   mã nguồn riêng thì thư mục mod đã sẵn sàng.
+2. Chép mod/package.json và mod/package-lock.json ra thư mục làm việc.
+   Từ thư mục làm việc, chạy
+       npm ci --ignore-scripts
+       node mod/verify.cjs
+3. Giải nén bộ cài gốc 1.6.0 bằng 7-Zip. Xác nhận SHA-256 trong README.txt.
+   Nếu có thư mục $PLUGINSDIR, giải nén tiếp app-64.7z trong đó. Đặt thư
+   mục ứng dụng vào orig để có orig/SkyBard.exe và orig/resources/app.asar.
+   Không chạy bộ cài trong quá trình dựng.
+4. Chạy từ thư mục làm việc
+       node_modules/.bin/asar extract orig/resources/app.asar src
+       node mod/build.cjs
+       node mod/pack.cjs
+   Khi dùng Windows, lệnh asar nằm ở node_modules\.bin\asar.cmd
+5. Thư mục đầu ra là SkyBard-Liquid-Glass-3.1. Script báo 5 tệp thay đổi
+   trong app.asar. Các tệp mới trong ASAR chỉ thuộc out/renderer/assets/cloud.
+   Nếu kiểm tra thất bại, không phát hành gói. Dùng đúng phiên bản gốc.
+
+TÌM MÃ
+Cloud.jsx         Bảng tùy chỉnh, điều hướng, nút và lưu lựa chọn
+Controls.jsx      Công tắc, nhóm lựa chọn và thanh chỉnh kính
+Notes.js          Theo thời điểm nốt nhạc, loại bỏ vệt sáng khi đổi bài
+notes.css         Phím kính, ánh sáng, vòng lan và hạt sáng
+controls.css      Kích thước công tắc và bố cục bảng tùy chỉnh
+selector.css      Bộ chọn Classic và Liquid Glass trong Cài đặt
+crystal.css       Bề mặt kính, ánh sáng, thanh tua và thư viện nhạc
+Motion.js         Tính chuyển động lò xo, kéo qua các tab và xử lý ngắt
+motion.css        Hiệu ứng bấm, chuyển trang và tùy chọn giảm chuyển động
+cloud.css         Màu sắc, viền, giao diện sáng tối và bố cục co giãn
+cloud.png         Ảnh nền và ảnh thu nhỏ
+Optics.js         Nạp ảnh, lưu kết quả, điều khiển phản chiếu theo chuột
+Lens.worker.js    Lấy mẫu ở cạnh kính, xử lý khúc xạ ngoài luồng giao diện
+platform.cjs      Mica, Acrylic và thay đổi nguồn điện trên Electron
+preload.cjs       Chỉ cung cấp setMaterial và onPower cho giao diện
+verify.cjs        Kiểm tra giả lập phiên bản Windows, lỗi API và nguồn điện
+build.cjs         Tích hợp với React có sẵn, đóng gói CSS và mã tính khúc xạ
+pack.cjs          Dựng ASAR và so sánh từng tệp với bản gốc
+
+MÃ NGUỒN VÀ DỮ LIỆU
+Bản 3.1 đọc tùy chỉnh 3.0, 2.1, 2.0 hoặc 1.0 khi chưa thiết lập. Lựa chọn mới
+lưu riêng ở skybard.cloud-glass.v3.1. Chế độ sáng tối và dữ liệu nhạc
+vẫn dùng cấu hình của SkyBard. Giữ các thông báo bản quyền và giấy phép.

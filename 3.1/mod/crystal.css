@@ -1,0 +1,130 @@
+/* Cloud Glass 3.0 — optical surfaces for controls, quiet content underneath. */
+:root[data-sky-fx=full]{
+ --float-rim:inset 0 1px .8px #ffffffe0,inset 1px 0 1.2px #daf5ff89,inset -1px -1px 1.4px #daeaff6e,inset 0 -3px 6px -2px #b2cdff42,inset 0 0 12px #e6f6ff20,0 3px 5px #060a2814,0 10px 26px #07143932;
+ --drop-rim:inset .5px 1px 1px #ffffffe0,inset -.5px -1px 1px #c5eaff78,inset 0 3px 4px -1px #e5f5ff26,inset 0 -4px 5px -2px #b3d9ff3d,0 4px 10px -2px #00143738;
+ --ice:radial-gradient(ellipse 49% 43% at 6% -6%,#f0fdff40,transparent),radial-gradient(ellipse 54% 60% at 98% 110%,#9debff2b,transparent),linear-gradient(150deg,#e0faff1f,transparent 55%,#f2d8ff14);
+ --drop:linear-gradient(155deg,#f8ffff47,transparent 34%,transparent 76%,#d3fbff33),linear-gradient(103deg,#cedeff33,#c3eef525);
+ --wash:linear-gradient(106deg,#c2f6ff13,transparent 64%,#efdcff0d);
+}
+:root.dark[data-sky-fx=full]{
+ --nav-glass:rgb(9 25 65/calc(.29 + var(--sky-strength)*.48));
+ --dock-glass:rgb(5 20 56/calc(.35 + var(--sky-strength)*.47));
+ --main-glass:rgb(8 22 58/calc(.16 + var(--sky-strength)*.54));
+ --table-tint:rgb(7 22 56/calc(.28 + var(--sky-strength)*.59));
+ --row-active:linear-gradient(108deg,#b1e6ff49,#a7befc38 56%,#d7c8ff29);
+ --tab-well:#041c4d66;
+}
+:root.light[data-sky-fx=full]{
+ --nav-glass:rgb(244 250 255/calc(.39 + var(--sky-strength)*.45));
+ --dock-glass:rgb(243 249 255/calc(.42 + var(--sky-strength)*.45));
+ --main-glass:rgb(237 246 255/calc(.26 + var(--sky-strength)*.55));
+ --table-tint:rgb(245 250 255/calc(.31 + var(--sky-strength)*.48));
+ --row-active:linear-gradient(112deg,#fff,#e7faffc9 62%,#fbf3ffab);
+ --tab-well:#5e7baf29;
+ --drop:linear-gradient(155deg,#fffffff5,#ffffff94 48%,#f5fdffc4);
+ --float-rim:inset 0 1px 1px #fff,inset 1px 0 1px #fff9,inset -1px -1px 1px #fffe,inset 0 -3px 9px -1px #cdeaff9c,0 4px 7px #0825450e,0 12px 24px #10376825;
+}
+:root.dark[data-sky-fx=full][data-sky-finish=clear] {
+ --sky-dim:rgb(4 16 41/calc(.05 + var(--sky-strength)*.35));
+ --nav-glass:rgb(4 18 53/calc(.13 + var(--sky-strength)*.52));
+ --dock-glass:rgb(3 16 47/calc(.16 + var(--sky-strength)*.53));
+ --main-glass:rgb(6 17 44/calc(.04 + var(--sky-strength)*.38));
+ --table-tint:rgb(7 18 46/calc(.22 + var(--sky-strength)*.56));
+ --native-tint:rgb(6 18 45/calc(.31 + var(--sky-strength)*.54));
+}
+:root.light[data-sky-fx=full][data-sky-finish=clear] {
+ --nav-glass:rgb(249 252 255/calc(.24 + var(--sky-strength)*.43));
+ --dock-glass:rgb(244 250 255/calc(.23 + var(--sky-strength)*.45));
+ --main-glass:rgb(240 247 255/calc(.1 + var(--sky-strength)*.48));
+ --native-tint:rgb(228 241 255/calc(.29 + var(--sky-strength)*.58));
+}
+:root[data-sky-fx=full] #root .main-area{background:var(--wash),var(--main-glass);border:1px solid #dbefff38;box-shadow:inset 0 1px 1px #ffffff40,inset .5px 0 1px #ffffff24,0 8px 28px #0812351c}
+:root[data-sky-fx=full] #root .sidebar{background:var(--ice),var(--nav-glass)}
+:root[data-sky-fx=full] #root .player-bar .cloud-dock{background:var(--ice),var(--dock-glass)}
+:root[data-sky-fx=full] #root :is(.sidebar,.player-bar .cloud-dock,.cloud-dialog){
+  border:1px solid #e7faff57;border-top-color:#ffffffb0;border-bottom-color:#deeeff88;box-shadow:var(--float-rim)
+}
+:root[data-sky-fx=full] .player-bar{box-shadow:none}
+.sidebar{position:relative}
+.light-rim{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none;border-radius:inherit;contain:strict}
+.light-rim:before,.light-rim:after{position:absolute;content:'';inset:0;border-radius:inherit;pointer-events:none}
+.light-rim:before{padding:1.4px;background:linear-gradient(124deg,#fff9,#c8f8ff08 21%,#ffffff03 48%,#f4f5ff33 72%,#ffffffc2 95%);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.light-rim:after{opacity:0;background:radial-gradient(ellipse 133px 116px at var(--rx,0px) var(--ry,0px),#edffffd4 0%,#a4e9ff88 32%,transparent 100%);mask:linear-gradient(#000,transparent 10px,transparent calc(100% - 10px),#000),linear-gradient(90deg,#000,transparent 10px,transparent calc(100% - 10px),#000);transition:opacity .14s}
+.light-rim[data-rim]:after{opacity:var(--depth)}
+:root[data-sky-fx=lite] .light-rim{display:none}
+:root #root .nav-menu .nav-item,:root #root .nav-menu li{border-radius:28px}
+:root #root .nav-menu .nav-item{padding-inline:14px}
+:root[data-sky-fx=full] #root .fluid-pick.ready{
+  background:var(--drop);border:1px solid #e6f8ff5c;box-shadow:var(--drop-rim)
+}
+:root[data-sky-fx=full] #root .fluid-pick[data-dragging]{
+ background:linear-gradient(160deg,#f6ffff80,transparent 48%,#ccf0ff44),var(--drop);border-color:#fff9;
+ box-shadow:var(--drop-rim),0 0 17px #b6dcff50;backdrop-filter:blur(3px) saturate(145%)
+}
+:root[data-sky-fx=full] #root .explore-header .explore-seg,:root[data-sky-fx=full] #root .ios-seg,
+:root[data-sky-fx=full] .player-tune .output-seg{background:var(--tab-well);border-color:#d6eeff38;box-shadow:inset 0 1px 3px #02112b32,0 1px 1px #ffffff24}
+:root[data-sky-fx=full] #root .ios-seg.small,.ios-seg.small .ios-seg-btn{border-radius:24px}
+:root[data-sky-fx=full] .cloud-tools{font-size:12.5px}
+:root[data-sky-fx=full] .sky-orb{background:radial-gradient(ellipse 55% 38% at 34% 15%,#fff 7%,#fff8 28%,transparent 90%),radial-gradient(circle at 50% 88%,#cef7ff 2%,transparent 44%),conic-gradient(from -60deg,#a9d7ff,#75defb,#809dff,#b191ff,#f4c4fa,#a9d7ff);box-shadow:inset .7px 1px 1px #fff9,inset -1px -1px 1px #dceaff8a,0 1px 7px #bceaff59}
+/* Shared backing for list rows. Let the cover and current song carry color. */
+:root[data-sky-fx=full] #libList.song-grid:not(:has(.sky-empty)){
+ gap:0;background:var(--wash),var(--table-tint);padding:4px;border-radius:23px;
+ box-shadow:inset 0 1px 1px #fff3,inset 0 0 0 1px #e7f4ff1f
+}
+:root[data-sky-fx=full] #libList.song-grid .song-card{
+ border:1px solid transparent;background:transparent;box-shadow:none;border-radius:19px
+}
+:root[data-sky-fx=full] #libList .song-card:not(:last-child):before{content:'';position:absolute;bottom:-1px;left:70px;right:16px;height:1px;background:var(--divider)}
+:root[data-sky-fx=full] #libList .song-card:hover{background-color:var(--sky-soft)}
+:root[data-sky-fx=full] #libList .song-card[data-current]{background:var(--row-active);border-color:var(--sky-hair);box-shadow:inset 0 1px 1px #fff4,0 2px 6px #03152e12}
+:root[data-sky-fx=full] #libList .song-card[data-current]:before{display:none}
+:root[data-sky-fx=full] .card-img{border-radius:13px}
+:root[data-sky-fx=full] :is(.card-img,.song-thumbnail){box-shadow:inset 0 0 0 1px #ffffff45,0 3px 7px #0c234728}
+:root[data-sky-fx=full] .card-title{letter-spacing:-.23px}
+:root[data-sky-fx=full] .song-card[data-current=playing] .card-img svg{opacity:0}
+:root[data-sky-fx=full] .song-card[data-current=playing] .card-img:after{
+ content:'';position:absolute;inset:0;
+ background:linear-gradient(white,white) 30% 50%/3px 11px,linear-gradient(white,white) 43% 50%/3px 23px,linear-gradient(white,white) 57% 50%/3px 15px,linear-gradient(white,white) 70% 50%/3px 9px;
+ background-repeat:no-repeat;background-color:#001c4854
+}
+@media(prefers-reduced-motion:no-preference){
+ :root[data-sky-motion=spring] .song-card[data-current=playing] .card-img:after{animation:playing-bars .82s ease-in-out infinite alternate}
+}
+@keyframes playing-bars{
+ 0%{background-size:3px 13px,3px 21px,3px 9px,3px 16px}
+ 45%{background-size:3px 22px,3px 9px,3px 24px,3px 7px}
+ 100%{background-size:3px 7px,3px 17px,3px 12px,3px 22px}
+}
+:root[data-sky-fx=full] .ios-page .ios-section{background:var(--wash),var(--table-tint);border:1px solid #dfefff2e;box-shadow:inset 0 1px 1px #fff3}
+:root[data-sky-fx=full] .ios-page .ios-header{margin-bottom:0}
+:root[data-sky-fx=full] .ios-h1{letter-spacing:-.68px}
+:root[data-sky-fx=full] .ios-h2{margin-top:4px}
+:root[data-sky-fx=full] .cloud-panel{gap:11px}
+:root[data-sky-fx=full] .cloud-panel .lg-track__item{font-weight:570}
+:root[data-sky-fx=full] .cloud-panel .lg-track{border-radius:99px}
+:root[data-sky-fx=full] .sky-empty-body{background:var(--wash),var(--table-tint);box-shadow:inset 0 1px 1px #fff3,0 10px 25px #031b4714;border:1px solid #dfefff2e;backdrop-filter:none}
+:root[data-sky-fx=full] #root .player-actions #btnMainPlay{
+  color:#0c2659;border:1px solid #fff9;background:radial-gradient(ellipse 55% 29% at 38% 9%,white,transparent),linear-gradient(158deg,#fff,#ddf8ff 43%,#a3c9ff 78%,#efeaff);box-shadow:inset 0 1px 3px #fff,inset 0 -2px 5px #fdfcffce,0 0 0 4px #e3f6ff21,0 4px 14px #00174545
+}
+:root[data-sky-fx=full] #root .player-actions #btnMainPlay:hover{box-shadow:inset 0 1px 3px #fff,0 0 0 5px #ddfbff38,0 0 23px #a5e8ffb3}
+:root[data-sky-fx=full] #root .player-right .btn-add{box-shadow:var(--drop-rim);background-image:var(--ice)}
+:root[data-sky-fx=full] .player-bar .progress-container .progress-bar{background:linear-gradient(90deg,#adc1ff,#a9f3ff)}
+:root.light[data-sky-fx=full] .player-bar .progress-container .progress-bar{background:linear-gradient(90deg,#5967e7,#0e6cbe)}
+@media(max-width:760px){:root #root .nav-menu .nav-item{padding-inline:4px}}
+@media(max-width:620px){:root[data-sky-fx=full] #libList .song-card:not(:last-child):before{left:12px}}
+@media(max-height:660px){:root[data-sky-fx=full] .cloud-panel{gap:9px}}
+/* The seek handle grows around the original time coordinate without
+   changing the pointer hit area or the width used to calculate a seek. */
+:root[data-sky-fx=full] .player-bar .progress-container .progress-bar:after{
+  opacity:1;pointer-events:none;box-sizing:border-box;right:-9px;width:18px;height:14px;border:1px solid #fffd;border-radius:100px;
+  background:linear-gradient(165deg,#fff,#ccf4ffb3 47%,#e3e3ff8a);box-shadow:0 1px 3px #10254a66,inset 0 1px 2px white,inset 0 -1px 2px #e0faff;
+  transition:transform .21s var(--bounce),box-shadow .19s
+}
+:root.light[data-sky-fx=full] .player-bar .progress-container .progress-bar:after{background:linear-gradient(165deg,#fff,#c4e1ff 50%,#8eaeff);border-color:white}
+:root[data-sky-fx=full] .player-bar .progress-container:hover .progress-bar:after{transform:translateY(-50%) scale(1.2)}
+:root[data-sky-fx=full] .player-bar .progress-container.scrubbing .progress-bar:after{transform:translateY(-50%) scale(1.63,1.45);background:linear-gradient(165deg,#fff9,#d3faff44 50%,#add2ff99);box-shadow:0 3px 8px #05194452,inset 0 1px 1px white,inset 0 -1px 2px #d6f6ffff;backdrop-filter:blur(1px) saturate(145%)}
+:root[data-sky-fx=full] .player-bar .progress-container.scrubbing .progress-bar:before{
+  content:attr(data-when);position:absolute;right:0;top:-24px;transform:translateX(50%);pointer-events:none;z-index:4;
+  font:600 11px/1.4 var(--font-cloud);font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--sky-pop);color:var(--text-main);padding:2px 9px;
+  border-radius:22px;border:1px solid var(--sky-hair);box-shadow:var(--drop-rim)
+}

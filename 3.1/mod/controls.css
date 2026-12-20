@@ -1,0 +1,57 @@
+/* Stable dialog geometry. Disabled settings keep their space when power changes. */
+:root #root .cloud-dialog{backdrop-filter:none;scrollbar-width:thin;overflow-x:hidden}
+:root #root .cloud-panel{gap:10px;padding:16px 22px 14px}
+.cloud-panel{--switch-width:56px;--switch-height:30px;--switch-pad:3px;--switch-dot:calc(var(--switch-height) - 2 * var(--switch-pad));--rail:#c1dbff38;--checked:#26c75a}
+.light .cloud-panel{--rail:#34446536;--checked:#21b552}
+:root #root .cloud-panel [data-inactive]{opacity:.52}
+.cloud-panel :disabled{cursor:default}
+.cloud-panel .cloud-row{min-width:0}
+.sky-choices{position:relative;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));padding:3px;flex:none;
+ width:min(71%,max(154px,calc(var(--count)*68px)));min-height:34px;
+ border-radius:24px;background:var(--rail);box-shadow:inset 0 1px 2px #05152a3b,inset 0 0 0 1px var(--border)}
+.sky-choices:before{content:'';position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/var(--count));border-radius:22px;
+ background:linear-gradient(158deg,#ffffff3b,#ffffff0e),#e5f2ff14;box-shadow:inset 0 1px 1px #fffa,inset 0 -1px 1px #fff4,0 2px 5px #0c1c3930;
+ transform:translateX(calc(var(--choice)*100%));transition:transform .22s cubic-bezier(.22,.84,.31,1.06)}
+.light .sky-choices:before{background:#fff}
+.sky-choices label{position:relative;display:grid;place-items:center;padding:3px 5px;border-radius:20px;cursor:pointer;text-align:center;font:550 12.5px/1.15 var(--font-cloud)}
+.sky-choices label span{position:relative;z-index:1}
+.sky-choices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sky-choices label:has(:checked) span{font-weight:680}
+.sky-choices label:has(:focus-visible),.sky-range input:focus-visible,.switch-row input:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.sky-range{display:grid;gap:2px;min-width:0}
+.sky-range input{appearance:none;display:block;width:100%;margin:0;cursor:pointer;height:30px;background:transparent;touch-action:pan-y;border-radius:18px}
+.sky-range input::-webkit-slider-runnable-track{
+ height:6px;border-radius:10px;background:linear-gradient(90deg,var(--primary) var(--fill),var(--rail) var(--fill))}
+.sky-range input::-webkit-slider-thumb{appearance:none;width:34px;height:22px;margin-top:-8px;border-radius:15px;
+ background:linear-gradient(160deg,white,#f5faff);box-shadow:0 1px 5px #07142c4d,inset 0 1px 1px white,inset 0 -1px 1px #cbdef787;
+ transition:transform .16s var(--bounce)}
+.sky-range input:active:enabled::-webkit-slider-thumb{transform:scale(1.1,1.15)}
+.switch-list{display:grid;grid-auto-rows:1fr;min-width:0;margin:-3px 0 -4px}
+.switch-row{display:grid;grid-template-columns:minmax(0,1fr) var(--switch-width);column-gap:12px;
+ align-items:center;min-height:44px;font-size:14px;font-weight:590;line-height:1.28;cursor:pointer;position:relative}
+.switch-row+.switch-row:before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--divider)}
+.switch-text{overflow-wrap:anywhere;padding:4px 0}
+.switch-text small{display:block;margin-top:2px;font-size:12px;line-height:1.3;font-weight:450;color:var(--text-sub)}
+.switch-row input{display:block;appearance:none;box-sizing:border-box;position:relative;justify-self:end;
+ width:var(--switch-width);height:var(--switch-height);padding:0;margin:0;border:0;border-radius:30px;
+ box-shadow:inset 0 1px 2px #0611232e,inset 0 0 0 1px #ffffff12;background-color:var(--rail);
+ cursor:pointer;transition:background-color .16s ease}
+.switch-row input:before{content:'';position:absolute;top:var(--switch-pad);left:var(--switch-pad);
+ width:var(--switch-dot);height:var(--switch-dot);background:#fff;box-shadow:0 1px 3px #0b204141,inset 0 -1px 1px #c0d4e678;border-radius:50%;
+ transition:transform .215s cubic-bezier(.24,.82,.29,1.08)}
+.switch-row input:checked{background-color:var(--checked)}
+.switch-row input:checked:before{transform:translateX(calc(var(--switch-width) - var(--switch-height)))}
+.switch-row:has(:disabled){opacity:.62;cursor:default}
+:root #root .cloud-panel .sky-reset{align-self:center}
+@media(max-height:660px),(max-width:540px){
+ :root #root .cloud-panel{gap:8px;padding:14px 18px 12px}
+ .switch-row{min-height:41px;font-size:13px}
+ .switch-text small{font-size:11.5px}
+ .sky-choices label{font-size:12px}
+ .sky-range input{height:28px}
+}
+@media(forced-colors:active){
+ .switch-row input,.sky-range input{appearance:auto}
+ .switch-row input:before,.sky-choices:before{display:none}
+ .sky-choices label:has(:checked){outline:2px solid Highlight}
+}

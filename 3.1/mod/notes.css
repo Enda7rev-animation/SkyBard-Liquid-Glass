@@ -1,0 +1,45 @@
+/* All key lighting is scoped to the optional Liquid Glass stylesheet. */
+:root #root .ios-section .layout-card.active{
+ border-color:color-mix(in srgb,var(--primary) 49%,transparent);border-radius:20px;
+ background:radial-gradient(ellipse at 50% 105%,#9273ff24,transparent 62%),
+ radial-gradient(ellipse at 48% 0,#51dcff25,transparent 70%),var(--sky-inset);
+ box-shadow:inset 0 1px 0 #fff3,inset 0 -1px 1px #c4eaff25}
+.layout-card-map.kb-fit{overflow:visible}
+.layout-card-map .kb-grid{gap:6px}
+.kb-fit{--ice:#65eaff;--bell:#9daaff;--violet:#e0a4ff;--glass-key:#102244a8;--key-line:#c0e8ff4d}
+.light .kb-fit{--ice:#089fcb;--bell:#6054f1;--violet:#be55db;--glass-key:#ffffffa6;--key-line:#1a498838}
+:root #root .kb-fit :is(.kb-cell,.kb-spot,.kb-white,.kb-black){
+ --note:var(--ice);
+ border-color:var(--key-line);
+ background:linear-gradient(150deg,#ffffff21,transparent 50%,#8fe1ff0e),var(--glass-key);
+ box-shadow:inset 0 1px 1px #fff4,inset 0 -2px 3px #00164116,0 2px 4px #061a401b;
+ isolation:isolate;overflow:visible;transition:none;transform:none
+}
+:root #root .kb-fit :is(.kb-black,.kb-spot.dot){--glass-key:#162345;--note:var(--violet)}
+:root #root .kb-fit :is(.kb-black,.kb-spot.dot) .kb-label{color:#f8faff}
+:root #root .kb-fit :is(.kb-spot:not(.strip),.kb-white):nth-child(3n+2){--note:var(--bell)}
+:root #root .kb-fit :is(.square-keys .kb-cell:nth-child(n+6),.round-keys .kb-cell:nth-child(n+8)){--note:var(--bell)}
+:root #root .kb-fit :is(.square-keys .kb-cell:nth-child(n+11),.round-keys .kb-cell:nth-child(n+15)){--note:var(--violet)}
+:root #root .kb-fit .square-keys .kb-cell{border-radius:26%}
+.kb-fit .kb-label{position:relative;z-index:1;line-height:1;text-shadow:0 1px 3px #07133766}
+.light .kb-fit .kb-label{text-shadow:0 1px 3px #fff9}
+.kb-fit .kb-ripple{display:none}
+.kb-fit .note-light{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 50% 130%,#fff9,transparent 50%),linear-gradient(154deg,#fff6,transparent 46%),color-mix(in srgb,var(--note) 57%,transparent);
+ box-shadow:inset 0 0 0 1.4px #fff,inset 0 0 9px var(--note),0 0 7px var(--note),0 0 20px color-mix(in srgb,var(--note) 64%,transparent);
+ animation:note-light .63s linear both}
+.kb-fit .note-light.bloom:before,.kb-fit .note-light.bloom:after{content:"";position:absolute;pointer-events:none}
+.note-light.bloom:before{inset:0;border:1.3px solid var(--note);border-radius:inherit;
+ box-shadow:0 0 5px var(--note),inset 0 0 2px white;animation:note-wave .52s cubic-bezier(.18,.66,.33,1) both}
+.note-light.bloom:after{inset:-23%;
+ background:radial-gradient(circle at 13% 55%,#fff 1.3px,transparent 2px),radial-gradient(circle at 78% 18%,#fff 1.1px,transparent 2px),
+ radial-gradient(circle at 87% 73%,var(--note) 1.5px,transparent 2.3px),radial-gradient(circle at 26% 25%,var(--note) 1.7px,transparent 2.5px),
+ radial-gradient(ellipse 1.5px 5px at 94% 34%,white,transparent),radial-gradient(ellipse 5px 1.5px at 94% 34%,white,transparent);
+ animation:note-specks .6s ease-out both}
+@keyframes note-light{0%{opacity:.82;transform:scale(.94)}12%{opacity:1;transform:scale(1.035)}33%{opacity:.88;transform:none}75%{opacity:.22}100%{opacity:0}}
+@keyframes note-wave{from{opacity:1;transform:scale(.94)}to{opacity:0;transform:scale(1.66)}}
+@keyframes note-specks{0%{opacity:0;transform:scale(.59)}22%{opacity:1}100%{opacity:0;transform:translateY(-23%) scale(1.4)}}
+:root #root .kb-fit .note-light.steady{animation:note-gentle .27s linear both!important;
+ background:color-mix(in srgb,var(--note) 40%,transparent);box-shadow:inset 0 0 0 2px var(--note)}
+@keyframes note-gentle{0%,55%{opacity:1}100%{opacity:0}}
+@media(forced-colors:active){:root #root .kb-fit .note-light.steady{outline:3px solid Highlight}}
